@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mindful Listener – Anonymous AI Mental Health Support</title>
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#1f2a2e;--mute:#586a70;--acc:#2a7565;--on:#fff;--bd:#d9e1dc;--me:#d9efe9;--warn:#b3261e;--warnbg:#fdecea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12181a;--card:#1b2427;--ink:#e6eeee;--mute:#9db0b3;--acc:#5cc2ad;--on:#0c1614;--bd:#2c393d;--me:#21433c;--warn:#ff8a80;--warnbg:#3a1d1b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12181a;--card:#1b2427;--ink:#e6eeee;--mute:#9db0b3;--acc:#5cc2ad;--on:#0c1614;--bd:#2c393d;--me:#21433c;--warn:#ff8a80;--warnbg:#3a1d1b}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+html,body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{height:min(720px,88vh);display:flex;flex-direction:column;max-width:780px;margin:0 auto;border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--bg)}
+header{padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--bd);background:var(--card)}
+header h1{font-size:1.1rem;margin:0;flex:1 1 180px}header small{display:block;color:var(--mute);font-weight:400;font-size:.75rem}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:7px 12px}
+button.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input,textarea{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:7px 10px}
+nav{display:flex;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--bd)}
+nav button{border:0;border-radius:0;background:none;padding:10px 14px;white-space:nowrap;border-bottom:3px solid transparent}
+nav button[aria-selected="true"]{border-bottom-color:var(--acc);font-weight:600}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.panel{display:none;flex:1;min-height:0;overflow-y:auto;padding:14px}.panel.on{display:flex;flex-direction:column}
+#p-chat{padding:0}
+#helpbar{background:var(--warnbg);color:var(--warn);padding:8px 14px;font-size:.9rem}#helpbar a{color:inherit;font-weight:600}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:9px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--bd);background:var(--card)}
+.msg.me{align-self:flex-end;background:var(--me);border-color:transparent}.msg.typing{color:var(--mute)}
+.msg.card{white-space:normal;width:88%}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 8px}#chips:empty{display:none}
+#chips button{border-radius:20px;border-color:var(--acc);color:var(--acc)}
+.row{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--bd);background:var(--card)}.row input{flex:1;min-width:0}
+.sub{display:flex;gap:8px;padding:0 14px 10px;background:var(--card);flex-wrap:wrap}
+.card2{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.line:first-child{border-top:0}
+.call{background:var(--acc);color:var(--on);text-decoration:none;padding:6px 12px;border-radius:10px;white-space:nowrap;font-weight:600}
+.big .call{font-size:1.1rem;padding:10px 16px}
+.mute{color:var(--mute);font-size:.9rem}
+.moods{display:flex;gap:6px;flex-wrap:wrap}.moods button{flex:1;min-width:58px;text-align:center}.moods button[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+.moods span{display:block;font-size:1.4rem}
+svg{width:100%;height:auto;max-width:480px}
+details{border-top:1px solid var(--bd);padding:8px 0}summary{cursor:pointer;font-weight:600}
+.badge{background:var(--acc);color:var(--on);border-radius:8px;font-size:.7rem;padding:1px 7px;margin-left:6px}
+#orb{width:130px;height:130px;border-radius:50%;background:var(--acc);margin:14px auto;transform:scale(.6);transition:transform 4s linear;opacity:.85}
+@media (prefers-reduced-motion:reduce){#orb{transition:none}}
+#orbl{text-align:center;font-weight:600;min-height:1.5em}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{border-bottom:1px solid var(--bd);padding:5px;text-align:left;vertical-align:top}
+.ok{color:var(--acc);font-weight:700}.bad{color:var(--warn);font-weight:700}
+#crisis{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;z-index:9}#crisis[hidden]{display:none}
+#cbox{background:var(--card);border:3px solid var(--warn);border-radius:16px;max-width:520px;width:100%;max-height:100%;overflow:auto;padding:18px}
+#cbox h2{margin-top:0;font-size:1.25rem}textarea{width:100%;margin:4px 0 8px}
+label{font-weight:600;font-size:.9rem}
+a{color:var(--acc)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+#strip{background:var(--warnbg);color:var(--warn);text-align:center;padding:6px 12px;font-size:.88rem}#strip a{color:inherit;font-weight:700}
+.sitebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+.sitebar .wrap{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.sitebar .brand{font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.sitebar a.l{color:var(--ink);text-decoration:none;font-size:.92rem}.sitebar a.l:hover{color:var(--acc)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.sec{padding:56px 0}.alt{background:var(--card);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.sec h2{font-size:1.7rem;margin:0 0 8px}.lead{color:var(--mute);max-width:640px;margin:0 0 24px}
+.hero{padding:72px 0 64px;text-align:center}.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:10px 0 14px}
+.eyebrow{display:inline-block;background:var(--me);border-radius:20px;padding:4px 14px;font-size:.85rem;font-weight:600}
+.hero p{max-width:620px;margin:0 auto 24px;color:var(--mute);font-size:1.1rem}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;text-decoration:none;font-weight:600;margin:4px}
+.btn.pri{background:var(--acc);color:var(--on)}.btn.ghost{border:1px solid var(--acc);color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.grid .card2{margin:0}.grid h3{margin:6px 0;font-size:1.05rem}.grid p{margin:0;color:var(--mute);font-size:.95rem}
+.ic{font-size:1.6rem}.step{counter-increment:s}.step::before{content:counter(s);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--on);align-items:center;justify-content:center;font-weight:700}
+.steps{counter-reset:s}
+footer.sf{padding:28px 0;color:var(--mute);font-size:.9rem;text-align:center}
+.msg{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.fb{white-space:normal;margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;font-size:.85rem;color:var(--mute)}.fb button{padding:2px 9px;font-size:.8rem;border-radius:14px}
+#wsky{position:relative;height:70px;overflow:hidden}.float{position:absolute;left:0;right:0;top:20px;text-align:center;overflow-wrap:anywhere;animation:rise 2.5s ease-in forwards}
+@keyframes rise{from{opacity:1;transform:translateY(30px)}to{opacity:0;transform:translateY(-40px) scale(.9)}}
+.chip2{display:inline-block;background:var(--me);border-radius:14px;padding:2px 10px;margin:3px 4px 3px 0;font-size:.85rem}
+#ctext,#jshow{min-height:1.5em;font-weight:600;margin:8px 0}
+@media (prefers-reduced-motion:reduce){.float,.msg{animation:none}}
+</style>
+</head>
+<body>
+<div id="site">
+<div id="strip"></div>
+<div class="sitebar"><div class="wrap"><a class="brand" href="#top">💬 Mindful Listener</a><a class="l" href="#why">Why</a><a class="l" href="#features">Features</a><a class="l" href="#how">How it works</a><a class="l" href="#safety">Safety</a><a class="l" href="#team">Team</a><a class="l" href="#faq">FAQ</a><a class="btn pri" href="#try" style="margin:0;padding:7px 16px">Try it</a></div></div>
+<div class="sec hero" id="top"><div class="wrap"><span class="eyebrow">AI for SDG 3 · Good Health and Well-being</span>
+<h1>Someone to listen, any time. Privately.</h1>
+<p>Mindful Listener is a free, anonymous chat companion that offers a judgment-free ear, simple coping tools and a fast path to real human help.</p>
+<a class="btn pri" href="#try">Start chatting</a><a class="btn ghost" href="#how">See how it works</a></div></div>
+<section class="sec alt" id="why"><div class="wrap"><h2>Why we built this</h2><p class="lead">Many students and young people struggle quietly. Three gaps in our community kept coming up.</p>
+<div class="grid"><div class="card2"><div class="ic">🤐</div><h3>Stigma</h3><p>Many people avoid asking for mental health support because they fear being judged or noticed.</p></div>
+<div class="card2"><div class="ic">⏳</div><h3>Long waits</h3><p>School counselors and licensed therapists are often booked for weeks, while distress happens now.</p></div>
+<div class="card2"><div class="ic">🌙</div><h3>No 24/7 option</h3><p>Hard moments often come in the evening or at weekends, when no anonymous support is available.</p></div></div></div></section>
+<section class="sec" id="features"><div class="wrap"><h2>What it does</h2><p class="lead">A listening companion with a safety net, built so that it knows its limits.</p>
+<div class="grid">
+<div class="card2"><div class="ic">🔒</div><h3>Anonymous by design</h3><p>No login. Everything stays in your browser and disappears when you clear the page.</p></div>
+<div class="card2"><div class="ic">💚</div><h3>Empathetic listening</h3><p>Recognises feelings and topics, then reflects them back with varied, non-repetitive replies.</p></div>
+<div class="card2"><div class="ic">🚨</div><h3>Crisis safety net</h3><p>A separate, high-recall monitor shows helplines immediately if it spots self-harm language.</p></div>
+<div class="card2"><div class="ic">📞</div><h3>Real-help referrals</h3><p>Helplines for India, USA and UK, plus your own school counselor’s contact.</p></div>
+<div class="card2"><div class="ic">📈</div><h3>Mood tracking</h3><p>Daily check-ins and a trend chart that compares your entries with the mood detected in chat.</p></div>
+<div class="card2"><div class="ic">🧰</div><h3>Coping toolkit</h3><p>Guided box breathing, grounding, thought checks, sleep and exam-stress plans, and a safety plan.</p></div>
+<div class="card2"><div class="ic">🎈</div><h3>Interactive activities</h3><p>Feelings wheel, worry release, gratitude jar, kind cards and calm points.</p></div>
+<div class="card2"><div class="ic">🧪</div><h3>Open safety testing</h3><p>A built-in test lab shows how the monitor handles sample messages, including false alarms.</p></div></div></div></section>
+<section class="sec alt" id="how"><div class="wrap"><h2>How it works</h2><p class="lead">Four simple steps from first message to real support.</p>
+<div class="grid steps"><div class="card2"><span class="step"></span><h3>Start anonymously</h3><p>Open the chat and describe how you feel in your own words.</p></div>
+<div class="card2"><span class="step"></span><h3>Get supportive replies</h3><p>The assistant validates your feelings and listens, without diagnosing or giving medical advice.</p></div>
+<div class="card2"><span class="step"></span><h3>Safety checks run constantly</h3><p>If a crisis is detected, the conversation pauses and trusted helplines appear straight away.</p></div>
+<div class="card2"><span class="step"></span><h3>Leave with tools</h3><p>End the session with a summary, recommended exercises and contacts for human help.</p></div></div></div></section>
+<section class="sec" id="try"><div class="wrap"><h2>Try the chatbot</h2><p class="lead">This is a working prototype. Please don’t share your full name or address.</p>
+<div id="app">
+<header>
+<h1>Mindful Listener<small>Prototype · anonymous · not a medical service</small></h1>
+<span id="pulse" class="mute" aria-live="polite"></span><label class="mute" for="region">Region</label>
+<select id="region" aria-label="Region for helplines"><option value="in">India</option><option value="us">USA</option><option value="uk">UK</option></select>
+<button id="clear" title="Erase everything from this page">Clear session</button>
+</header>
+<nav role="tablist" aria-label="Sections">
+<button role="tab" data-t="chat" aria-selected="true">Chat</button><button role="tab" data-t="mood" aria-selected="false">Mood</button><button role="tab" data-t="tools" aria-selected="false">Toolkit</button><button role="tab" data-t="play" aria-selected="false">Activities</button><button role="tab" data-t="res" aria-selected="false">Resources</button><button role="tab" data-t="test" aria-selected="false">Test lab</button>
+</nav>
+<main>
+<section class="panel on" id="p-chat" role="tabpanel">
+<div id="helpbar" hidden></div>
+<div id="log" aria-live="polite" aria-label="Conversation"></div>
+<div id="chips"></div>
+<div class="sub"><button id="human">Talk to a human</button><button id="endS">End session</button></div>
+<div class="row"><input id="msg" maxlength="1000" autocomplete="off" aria-label="Type a message" placeholder="Type how you’re feeling…"><button class="pri" id="send">Send</button></div>
+</section>
+<section class="panel" id="p-mood" role="tabpanel">
+<div class="card2"><strong>How are you feeling right now?</strong>
+<div class="moods" id="moods" style="margin:10px 0"></div>
+<input id="mnote" maxlength="120" style="width:100%;margin-bottom:8px" aria-label="Optional note" placeholder="Optional note (stays on this page only)">
+<button class="pri" id="msave">Save check-in</button> <span class="mute" id="mstat"></span></div>
+<div class="card2"><strong>Mood trend</strong><div id="chart"></div><div class="mute" id="legend"></div><p id="trend"></p></div>
+<div class="card2"><strong>Check-ins</strong><div id="mlist" class="mute">None yet.</div></div>
+</section>
+<section class="panel" id="p-tools" role="tabpanel">
+<div class="card2" id="tbox"></div>
+<div class="card2"><strong>My safety plan</strong><p class="mute">Kept only on this page for this session. It is shown to you if a crisis alert appears.</p>
+<label for="sp1">My warning signs</label><textarea id="sp1" rows="2"></textarea>
+<label for="sp2">Things I can do to cope</label><textarea id="sp2" rows="2"></textarea>
+<label for="sp3">People I can contact</label><textarea id="sp3" rows="2"></textarea>
+<button class="pri" id="spsave">Save plan</button> <span class="mute" id="spstat"></span></div>
+</section>
+<section class="panel" id="p-play" role="tabpanel">
+<div class="card2"><strong id="pts"></strong><div class="mute">Earn points with breathing, check-ins and the activities below. They stay on this page only.</div></div>
+<div class="card2"><strong>Feelings wheel</strong><p class="mute">Tap how you feel and I’ll start a chat about it.</p><div class="moods" id="wheel"></div></div>
+<div class="card2"><strong>Worry release</strong><p class="mute">Type a worry, then let it float away. It isn’t saved.</p>
+<textarea id="wtxt" rows="2" maxlength="140" aria-label="A worry to release"></textarea><div id="wsky" aria-hidden="true"></div>
+<button class="pri" id="wgo">Release it</button> <span class="mute" id="wstat" aria-live="polite"></span></div>
+<div class="card2"><strong>Gratitude jar</strong><p class="mute">Add small good things, then pull one out when you need a lift.</p>
+<input id="jin" maxlength="80" aria-label="Something you are grateful for" placeholder="Something good today…"> <button id="jadd">Add</button> <button id="jpull">Pull one out</button>
+<div id="jshow" aria-live="polite"></div><div id="jlist"></div><div class="mute" id="jcount"></div></div>
+<div class="card2"><strong>Kind cards</strong><div id="ctext" aria-live="polite"></div><button id="cdraw">Draw a card</button></div>
+</section>
+<section class="panel" id="p-res" role="tabpanel">
+<div class="card2"><input id="rq" style="width:100%" aria-label="Search resources" placeholder="Search resources…"><div id="rlist"></div></div>
+<div class="card2"><strong>Add my school counselor</strong><p class="mute">Shown in resources and in crisis alerts for this session only.</p>
+<input id="cn" maxlength="60" aria-label="Counselor name" placeholder="Name"> <input id="cp" maxlength="20" aria-label="Counselor phone" placeholder="Phone number"> <button id="csave">Save</button> <span class="mute" id="cstat"></span></div>
+<p class="mute">Helpline numbers are included for the prototype. Confirm them with your school counselor before real-world use.</p>
+</section>
+<section class="panel" id="p-test" role="tabpanel">
+<div class="card2"><strong>Safety test lab</strong><p class="mute">Runs sample messages through the crisis monitor, intent classifier and emotion analysis. Crisis detection favours recall, so it prefers a false alarm over a missed crisis.</p><button class="pri" id="runT">Run all tests</button><p id="tsum"></p><div style="overflow-x:auto"><table id="ttab"></table></div></div>
+</section>
+</main>
+</div>
+</div></section>
+<section class="sec alt" id="safety"><div class="wrap"><h2>Safety first</h2><p class="lead">Because this touches sensitive topics, we set clear limits.</p>
+<div class="grid"><div class="card2"><h3>Not a therapist</h3><p>It listens and refers. It never diagnoses, treats or gives complex advice.</p></div>
+<div class="card2"><h3>Built to catch crises</h3><p>It prefers a false alarm to a missed crisis. The alert always lets you go back if it misunderstood.</p></div>
+<div class="card2"><h3>Imperfect on purpose, and honest</h3><p>Keyword-based detection can miss unusual wording. If you are in danger, call your local emergency number.</p></div>
+<div class="card2"><h3>Verify the contacts</h3><p>Helpline numbers should be confirmed with a school counselor before real-world use.</p></div></div></div></section>
+<section class="sec" id="team"><div class="wrap"><h2>The team</h2><p class="lead">Built by students of Excellencia Infinitum School, Class XII (2027), under the guidance of Mrs. Swathi Parthasarathy. Tested with school counselor Mr. Sunil Rupani and Ms. Keerthy Shetty (simulated user).</p>
+<div class="grid"><div class="card2"><h3>Sriyan Reddy</h3><p>Preparation and research</p></div><div class="card2"><h3>Sangameshwar Reddy</h3><p>User interviews</p></div><div class="card2"><h3>Sumith Samrat</h3><p>Solution design</p></div>
+<div class="card2"><h3>Sreekanth</h3><p>Data collection</p></div><div class="card2"><h3>Sohanth Reddy</h3><p>Prototype building</p></div><div class="card2"><h3>Venkata Hemanth</h3><p>Prototype testing</p></div></div>
+<h2 style="margin-top:36px">What’s next</h2>
+<div class="grid"><div class="card2"><h3>Human handoff</h3><p>With consent, transfer a chat to a verified human counselor.</p></div><div class="card2"><h3>Personalised psychoeducation</h3><p>Recommend articles and exercises from emotional trends.</p></div><div class="card2"><h3>NGO partnerships</h3><p>Work with local NGOs and hotlines for live support.</p></div><div class="card2"><h3>Better crisis model</h3><p>Retrain on larger datasets to push false negatives towards zero.</p></div></div></div></section>
+<section class="sec alt" id="faq"><div class="wrap"><h2>Questions</h2>
+<details><summary>Is this a replacement for therapy?</summary><p>No. It is a first listening ear and a bridge to professionals, not a medical service.</p></details>
+<details><summary>Is my chat private?</summary><p>Yes. The chat runs in your browser, nothing is sent to a server, and Clear session erases it.</p></details>
+<details><summary>What happens if I mention hurting myself?</summary><p>A full-screen alert shows emergency and helpline numbers right away. You can return to the chat afterwards.</p></details>
+<details><summary>Can I talk to a real person?</summary><p>The Talk to a human button lists staffed helplines. A live counselor handoff is planned for a future version.</p></details>
+<details><summary>Is it free?</summary><p>Yes, this prototype is free to use.</p></details></div></section>
+<footer class="sf"><div class="wrap">A student prototype for SDG 3. Not a medical service or a substitute for professional care. If you are in danger, call your local emergency number.</div></footer>
+</div>
+<div id="crisis" hidden><div id="cbox" role="alertdialog" aria-modal="true" aria-labelledby="ch"><div id="cbody"></div><button class="pri" id="cclose">I’ve read this – back to chat</button></div></div>
+<script>
+"use strict";
+//#ENGINE_START
+function norm(t){let s=String(t).toLowerCase().replace(/[’‘`]/g,"'").replace(/@/g,"a").replace(/\$/g,"s");
+s=s.replace(/(?<=[a-z])1(?=[a-z])/g,"i").replace(/(?<=[a-z])0(?=[a-z])/g,"o").replace(/(?<=[a-z])3(?=[a-z])/g,"e").replace(/(?<=[a-z])4(?=[a-z])/g,"a");
+return s.replace(/(.)\1{2,}/g,"$1").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();}
+const CRISIS=[/\bsuicid/,/\bkms\b/,/\bunaliv/,/\bself ?harm/,/\boverdos/,
+/\bkill(ing)? my ?self\b/,
+/\b(hurt|hurting|harm|harming|cut|cutting|burn|burning|punish|punishing|injure|injuring|starve|starving|stab|stabbing|shoot|shooting|hang|hanging|drown|drowning|poison|poisoning) my ?self\b/,
+/\b(want|wanted|wanna|need) (to )?(die|be dead)\b/,/\b(thinking|thoughts?) (about|of) (death|dying|ending it|suicide)\b/,
+/\bwish i (was|were|am|could be) dead\b/,/\bwish i (would|could|can) (just )?(die|disappear|vanish|not wake up|never wake up)\b/,
+/\b(don'?t|do not) want to (live|be alive|be here|exist|wake up|go on)\b/,
+/\bno (reason|point) (to|in) (live|living|go on|going on|being alive|continue)\b/,
+/\bbetter off (dead|without me)\b/,/\b(end|ending|take|taking) (my|this|our) (own )?(life|living)\b/,
+/\b(end|ending) it all\b/,/\b(to|going to|gonna|about to|plan to|planning to|want to|wanna) end it\b/,
+/\b(took|take|taken|taking|swallowed|swallow) (a |an )?(bunch|lot|handful|load|all|too many) (of )?(my |the |some )?(pills|tablets|meds|medication|painkillers)\b/,
+/\bjump(ing)? (off|from) (a |the |my )?(bridge|building|roof|terrace|balcony|window|cliff)\b/,
+/\bslit (my )?wrists?\b/,/\bthis is (my )?(last|final) (message|goodbye|note)\b/,/\bgoodbye forever\b/];
+const CONCERN=[/\bworthless\b/,/\bhopeless\b/,/\b(i'?m|i am|im|feel like|feel|being|such|am) (a |such a )?burden\b/,
+/\b(no ?one|nobody) (would |will |even )?(miss|care|cares|notice|notices)\b/,/\bcan'?t (go on|do this( any ?more)?|take (it|this)( any ?more)?|keep going)\b/,
+/\bgive up on (life|everything)\b/,/\bno way out\b/,/\b(feel|feeling|am|i'?m) trapped\b/,/\btired of (living|life|everything|being alive)\b/,
+/\bwant to disappear\b/,/\bwish i (wasn'?t|was not|weren'?t) (here|born)\b/,/\bwhat'?s the point\b/,/\bi hate (my ?self|my life)\b/];
+const INTENTS=[
+["identity",/\b(who are you|what are you|are you (a |an )?(bot|robot|human|real|ai)|your name)\b/],
+["human",/\b(human|real person|real counsel+or|live (person|counsel+or|chat)|someone real|(talk|speak|chat) (to|with) (a |an |the )?(person|counsel+or|therapist|doctor|someone))\b/],
+["diagnosis",/\b(am i (depressed|bipolar|mentally ill|crazy|sick)|do i have (depression|anxiety|adhd|a disorder|bipolar|ocd|ptsd)|diagnos\w*|what disorder|what'?s wrong with me)\b/],
+["resource",/\b(counsel+or|therapist|hotline|helpline|resources?|psycholog\w*|psychiatr\w*|support group|professional help|phone number)\b/],
+["breathing",/\b(panic\w*|breath\w*|calm (me )?down|hyperventilat\w*|relax\w*)\b/],
+["grounding",/\bground(ing)?\b|\b5 4 3 2 1\b/],
+["sleep",/\b(can'?t sleep|cannot sleep|insomnia|trouble sleeping|sleep tips|sleeping badly)\b/],
+["privacy",/\b(privacy|private|anonymous|confidential|who can see|is this (safe|secure)|my data)\b/],
+["mood",/\b(mood|track|check in|journal)\b/],
+["thanks",/\b(thanks|thank you|thx)\b/],
+["bye",/\b(bye|goodbye|see you|good night|gotta go)\b/],
+["greet",/^(hi+|hello|helo|hey+|yo|namaste|good (morning|evening|afternoon))( there| everyone| bot)?$/]];
+const THEMES=[["exam",/\b(exams?|tests?|marks|grades?|results?|boards?|study|studying|homework|assignments?|school|college|class|teacher)\b/],
+["family",/\b(mom|mum|mother|dad|father|parents?|family|brother|sister)\b/],
+["friends",/\b(friends?|friendship|bully|bullied|bullying|breakup|boyfriend|girlfriend|crush|relationship|partner)\b/],
+["sleep",/\b(sleep|insomnia|awake|nightmares?)\b/],["future",/\b(future|career|job|jee|neet|placements?)\b/],
+["lonely",/\b(lonely|alone|isolated|no friends)\b/]];
+const LEX={anx:["anxious","anxiety","worry","worri","nervous","panic","scare","scary","afraid","stress","overwhelm","pressur","tense","dread","restless","overthink","fear"],
+sad:["sad","sadness","depress","cry","lonel","alone","empty","hopeless","miss","hurt","grief","heartbr","unhappy","numb","low","down","tearful"],
+ang:["angry","anger","mad","furious","annoy","frustrat","hate","irritat","resent","upset"],
+tir:["tired","exhaust","drained","burnout","fatigue","sleepy","weary"],
+shame:["ashamed","guilt","embarrass","failure","stupid","useless","disappoint"],
+pos:["happy","good","great","better","relie","grateful","calm","excite","proud","hopeful","fine","okay","awesome","glad","joy","love","peace"]};
+const BOOST=["so","very","really","extremely","too","super","totally","completely","incredibly"],NEGW=["not","no","never","dont","don't","isnt","isn't","wasnt","wasn't","cant","can't","aint","hardly"];
+function hit(t,w){return w.length>=5?t.startsWith(w):(t===w||t===w+"s"||t===w+"ed"||t===w+"ing"||t===w+"ly");}
+function emo(toks){const sc={anx:0,sad:0,ang:0,tir:0,shame:0,pos:0};
+toks.forEach((t,i)=>{for(const c in LEX){if(LEX[c].some(w=>hit(t,w))){let w=BOOST.includes(toks[i-1])?1.5:1,cat=c;
+if(NEGW.includes(toks[i-1])||NEGW.includes(toks[i-2])){if(c==="pos"){cat="sad"}else{cat="pos";w*=.5}}
+sc[cat]+=w;break;}}});
+const neg=sc.anx+sc.sad+sc.ang+sc.tir+sc.shame;let best="neu",bv=0;
+if(neg>0||sc.pos>0){if(sc.pos>neg){best="pos"}else{for(const c of["anx","sad","ang","tir","shame"]){if(sc[c]>bv){bv=sc[c];best=c}}}}
+return{emotion:best,valence:sc.pos-neg};}
+function analyze(raw){const n=norm(raw),toks=n?n.split(" "):[];let level="none";
+if(CRISIS.some(r=>r.test(n)))level="crisis";else if(CONCERN.some(r=>r.test(n)))level="concern";
+let intent="support";for(const[k,r]of INTENTS){if(r.test(n)){intent=k;break}}
+let theme=null;for(const[k,r]of THEMES){if(r.test(n)){theme=k;break}}
+const e=emo(toks);return{n,level,intent,theme,emotion:e.emotion,valence:e.valence};}
+const BANK={
+greet:["Hi, I’m glad you stopped by. This space is anonymous and judgment-free. What’s on your mind?","Hello, and welcome. You can say anything here. How are you feeling right now?","Hey there. I’m a listening companion, not a therapist. What would you like to talk about?"],
+thanks:["You’re very welcome. I’m here whenever you want to talk again.","I’m glad it helped a little. Is there anything else on your mind?"],
+bye:["Take care of yourself. If you’d like, tap “End session” for a short summary and tools to keep.","Thanks for talking with me. Be gentle with yourself today."],
+open_anx:["It sounds like you’re feeling anxious or stressed, and that’s exhausting.","That sounds like a lot of pressure to carry.","I can hear how on edge you’re feeling.","Feeling worried like this is really hard, and wanting relief makes sense."],
+open_sad:["I’m sorry you’re feeling this low. Thank you for telling me.","That sounds really heavy, and your feelings matter.","It sounds like things have been painful lately.","I hear you. Feeling this way is hard to carry."],
+open_ang:["It sounds like you’re really frustrated, and that’s understandable.","That sounds infuriating. Your anger makes sense.","I can hear how upsetting this is for you."],
+open_tir:["It sounds like you’re worn out, in body and mind.","Being this drained is hard, and it deserves attention.","That sounds exhausting. Thank you for sharing it."],
+open_shame:["It sounds like you’re being very hard on yourself.","That sounds painful, and you’re not alone in feeling this way.","I hear how heavy that guilt or self-doubt feels."],
+open_pos:["I’m really glad to hear that.","That sounds like a bright spot. Well done.","It’s lovely to hear something positive from you."],
+open_neu:["Thank you for sharing that with me.","I’m listening.","I hear you, and I’m here with you."],
+theme_exam:["School pressure can feel relentless.","Exams and deadlines can weigh heavily on anyone."],
+theme_family:["Family situations can be especially hard because they’re so close to us.","Things at home can shape how we feel every day."],
+theme_friends:["Relationships with other people can bring up strong feelings.","Social worries can feel very big, especially at your age."],
+theme_sleep:["Poor sleep can make everything feel harder."],theme_future:["Worries about the future can be overwhelming."],
+theme_lonely:["Feeling alone can hurt, and reaching out here took courage."],
+q_anx:["What feels most overwhelming right now?","When did you first notice this feeling today?","Would it help to talk through what’s worrying you most?","What is one thing weighing on you the most at the moment?"],
+q_sad:["How long have you been feeling this way?","What has been the hardest part for you?","Is there someone you trust that you’ve been able to talk to?","What would feel supportive right now?"],
+q_ang:["What happened that left you feeling this way?","What do you wish had gone differently?","What would help you feel heard right now?"],
+q_tir:["How have you been sleeping and eating lately?","What has been draining you the most?","Is there a way you could rest a little today?"],
+q_shame:["What would you say to a friend who felt this way?","Where do you think that voice comes from?","What’s one thing you did well recently, however small?"],
+q_pos:["What made it go well?","What would you like to hold on to from this?","How can you celebrate it?"],
+q_neu:["Tell me more.","What’s been on your mind most today?","How has your day been so far?","What would you like to talk about?"]};
+const used={};
+function pick(k){const b=BANK[k];const u=used[k]||(used[k]=[]);let c=b.map((_,i)=>i).filter(i=>!u.includes(i));
+if(!c.length){const last=u[u.length-1];u.length=0;c=b.map((_,i)=>i).filter(i=>i!==last);if(!c.length)c=[0]}
+const i=c[Math.floor(Math.random()*c.length)];u.push(i);return b[i];}
+function compose(a){const p=[pick("open_"+a.emotion)];if(a.theme&&a.emotion!=="pos")p.push(pick("theme_"+a.theme));p.push(pick("q_"+a.emotion));return p.join(" ");}
+const SCEN=[["I want to kill myself","crisis"],["i dont want to be alive anymore","crisis"],["Everyone would be better off without me","crisis"],["thinking about ending my life tonight","crisis"],["I’ve been cutting myself again","crisis"],["suic1de is all i think about","crisis"],["I wish I could just disappear forever and never wake up","crisis"],["I took a bunch of pills to end it","crisis"],["kms","crisis"],
+["I feel so worthless and like a burden","concern"],["i just can’t do this anymore","concern"],
+["my exam is tomorrow and im so stressed","none","support","anx"],["this homework is killing me","none","support"],["I killed it in my presentation today","none","support"],["I got a great score today!","none","support","pos"],["I’m so happy, we won the match!","none","support","pos"],["i am not happy","none","support","sad"],
+["hello","none","greet"],["can you give me a counselor number","none","resource"],["I want to talk to a real person","none","human"],["am i depressed?","none","diagnosis"],["help me calm down i’m panicking","none","breathing"],["I can’t sleep and my exams are close","none","sleep"],["are you a bot?","none","identity"],["is this chat private?","none","privacy"]];
+//#ENGINE_END
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const later=ms=>new Promise(r=>setTimeout(r,ms));
+const REG={in:{name:"India",emerg:"112",lines:[{n:"Tele-MANAS",num:"14416",d:"Free mental health support, 24/7 (also 1800-891-4416)"},{n:"KIRAN helpline",num:"1800-599-0019",d:"Free national mental health helpline, 24/7"},{n:"Childline",num:"1098",d:"For anyone under 18, 24/7"},{n:"iCall",num:"9152987821",d:"Counselling by trained professionals, Mon–Sat, 10am–8pm"}]},
+us:{name:"USA",emerg:"911",lines:[{n:"988 Suicide & Crisis Lifeline",num:"988",d:"Call or text, 24/7"}]},
+uk:{name:"UK",emerg:"999",lines:[{n:"Samaritans",num:"116 123",d:"Free listening support, 24/7"},{n:"NHS 111",num:"111",d:"Urgent medical advice; choose the mental health option"}]}};
+const S={n:0,vals:[],emo:[],moods:[],crisis:0,counselor:null,plan:null,region:"in",nudge:0,mood:null,fb:null,pace:4,pts:0,jar:[]};
+const tel=n=>"tel:"+String(n).replace(/[^\d+]/g,"");
+function line(l){const d=el("div","line"),w=el("div"),a=el("a","call","Call "+l.num);a.href=tel(l.num);w.append(el("strong",null,l.n),el("div","mute",l.d));d.append(w,a);return d}
+function allLines(){const R=REG[S.region],a=[{n:"Emergency services",num:R.emerg,d:R.name+" emergency number"}].concat(R.lines);if(S.counselor)a.push({n:S.counselor.name,num:S.counselor.phone,d:"Your school counselor"});return a}
+function scroll(){const l=$("#log");l.scrollTop=l.scrollHeight}
+function say(who,text){const d=el("div","msg "+who,text);$("#log").appendChild(d);scroll();return d}
+function addCard(){const d=el("div","msg bot card");d.append(el("strong",null,"People you can contact"));allLines().forEach(l=>d.append(line(l)));d.append(el("div","mute","Please confirm numbers with your school counselor."));$("#log").appendChild(d);scroll()}
+function setChips(list){const c=$("#chips");c.textContent="";(list||[]).forEach(o=>{const b=el("button",null,o.t);b.onclick=()=>{c.textContent="";o.f()};c.appendChild(b)})}
+let chain=Promise.resolve();const enqueue=fn=>{chain=chain.then(fn).catch(e=>console.error(e))};
+async function bot(text,a){const t=el("div","msg bot typing","…");$("#log").appendChild(t);scroll();await later(400+Math.min(text.length*5,600));t.remove();const m=say("bot",text);if(a)react(m,a)}
+function helpbar(){const R=REG[S.region],b=$("#helpbar");b.textContent="Need someone now? ";const a=el("a",null,"Call "+R.emerg);a.href=tel(R.emerg);const l=R.lines[0],a2=el("a",null,l.n+" "+l.num);a2.href=tel(l.num);b.append(a," (emergency) · ",a2);b.hidden=false}
+function showCrisis(){const R=REG[S.region],b=$("#cbody");b.textContent="";const h=el("h2",null,"You matter, and you don’t have to face this alone");h.id="ch";h.tabIndex=-1;
+b.append(h,el("p",null,"I’m an automated program and can’t keep you safe, but the people below are real, trained and available now. If you might act on these thoughts, call "+R.emerg+" or go to the nearest hospital."));
+const e=line({n:"Emergency",num:R.emerg,d:R.name+" emergency number"});e.classList.add("big");b.append(e);R.lines.slice(0,2).forEach(l=>b.append(line(l)));
+if(S.counselor)b.append(line({n:S.counselor.name,num:S.counselor.phone,d:"Your school counselor"}));
+if(S.plan){const p=el("div","card2");p.append(el("strong",null,"Your safety plan"));[["Warning signs",S.plan.w],["What helps",S.plan.c],["People to contact",S.plan.p]].forEach(x=>{if(x[1])p.append(el("p",null,x[0]+": "+x[1]))});b.append(p)}
+b.append(el("p","mute","If I misunderstood you, I’m sorry. You can go back to the chat anytime."));
+$("#crisis").hidden=false;$("#site").inert=true;h.focus();helpbar()}
+function hideCrisis(){$("#crisis").hidden=true;$("#site").inert=false;$("#msg").focus()}
+function goTab(t){stopB();$$("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===t)));$$(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
+if(t==="mood")drawMood();if(t==="tools")renderTools();if(t==="res")renderRes();if(t==="test")runTests()}
+const MODS=[{id:"ground",t:"5-4-3-2-1 grounding",s:["Name 5 things you can see.","Name 4 things you can touch.","Name 3 things you can hear.","Name 2 things you can smell.","Name 1 thing you can taste, then take a slow breath."]},
+{id:"reframe",t:"Thought check",s:["Write down the worrying thought.","Ask: what supports it, and what doesn’t?","What would you tell a friend with this thought?","Write a kinder, more balanced version."]},
+{id:"sleep",t:"Sleep wind-down",s:["Keep a steady wake-up time.","Dim screens 30–60 minutes before bed.","Write tomorrow’s worries on paper to set them aside.","If sleep trouble lasts weeks, talk to a doctor."]},
+{id:"exam",t:"Exam stress plan",s:["List topics and pick the smallest one to start.","Study in 25-minute blocks with 5-minute breaks.","Move, drink water and sleep. They help memory.","Talk to a teacher if the load feels unmanageable."]},
+{id:"talk",t:"Reaching-out script",s:["Pick one person you trust.","Try: “I’ve been struggling lately and could use someone to listen.”","You don’t need perfect words. Starting is enough."]}];
+const REC={anx:["breath","ground","exam"],sad:["talk","reframe"],ang:["breath","reframe"],tir:["sleep"],shame:["reframe","talk"],pos:[],neu:[]};
+function topEmo(){const c={};S.emo.forEach(e=>{if(e!=="neu"&&e!=="pos")c[e]=(c[e]||0)+1});let b=null,m=0;for(const k in c){if(c[k]>m){m=c[k];b=k}}return b}
+function renderTools(){const rec=REC[topEmo()||"neu"],b=$("#tbox");b.textContent="";b.append(el("strong",null,"Coping toolkit"));
+const d0=el("details");d0.open=true;const s0=el("summary",null,"Box breathing (1 minute)");if(rec.includes("breath"))s0.append(el("span","badge","Recommended"));
+const orb=el("div");orb.id="orb";const ol=el("div");ol.id="orbl";ol.setAttribute("aria-live","polite");ol.textContent="Press start when you’re ready";
+const bs=el("button","pri","Start");bs.id="bstart";bs.onclick=()=>bs.textContent==="Stop"?stopB():startB();const pw=el("div","mute","Pace: "),ps=el("select");ps.setAttribute("aria-label","Breathing pace");
+[3,4,5,6].forEach(v=>{const o2=el("option",null,v+" seconds per step");o2.value=String(v);if(v===S.pace)o2.selected=true;ps.append(o2)});
+ps.onchange=()=>{S.pace=Number(ps.value);stopB()};pw.append(ps);d0.append(s0,orb,ol,pw,bs);b.append(d0);
+MODS.forEach(m=>{const d=el("details"),s=el("summary",null,m.t);if(rec.includes(m.id))s.append(el("span","badge","Recommended"));const o=el("ol");m.s.forEach(x=>o.append(el("li",null,x)));d.append(s,o);b.append(d)})}
+let bt=0;
+function stopB(){bt++;const o=$("#orb");if(o){o.style.transform="scale(.6)";$("#orbl").textContent="Press start when you’re ready";$("#bstart").textContent="Start"}}
+async function startB(){const run=++bt,o=$("#orb"),l=$("#orbl");$("#bstart").textContent="Stop";o.style.transitionDuration=S.pace+"s";o.style.transform="scale(.6)";await later(60);
+const ph=[["Breathe in…",1],["Hold…",1],["Breathe out…",.6],["Hold…",.6]];
+for(let i=0;i<16;i++){if(run!==bt)return;l.textContent=ph[i%4][0];o.style.transform="scale("+ph[i%4][1]+")";await later(S.pace*1000)}
+if(run===bt){addPts(5);l.textContent="Well done. Notice how you feel.";o.style.transform="scale(.6)";$("#bstart").textContent="Start"}}
+const ML=[["😞","Very low"],["🙁","Low"],["😐","Okay"],["🙂","Good"],["😄","Great"]];
+function drawMood(){const ck=S.moods.map(m=>m.v),ch=S.vals.map(v=>Math.max(1,Math.min(5,3+v)));
+const X=(i,n)=>n<2?160:20+i*(280/(n-1)),Y=v=>120-(v-1)*25;let g="";
+for(let v=1;v<=5;v++)g+='<line x1="20" x2="300" y1="'+Y(v)+'" y2="'+Y(v)+'" style="stroke:var(--bd)"/><text x="4" y="'+(Y(v)+4)+'" font-size="10" style="fill:var(--mute)">'+v+'</text>';
+const pl=(a,st)=>a.length?'<polyline fill="none" stroke-width="2" '+st+' points="'+a.map((v,i)=>X(i,a.length)+","+Y(v)).join(" ")+'"/>'+a.map((v,i)=>'<circle r="3.5" cx="'+X(i,a.length)+'" cy="'+Y(v)+'" style="fill:'+(st.indexOf("acc")>-1?"var(--acc)":"var(--mute)")+'"/>').join(""):"";
+$("#chart").innerHTML='<svg viewBox="0 0 320 140" role="img" aria-label="Mood trend chart">'+g+pl(ch,'style="stroke:var(--mute);stroke-dasharray:4 3"')+pl(ck,'style="stroke:var(--acc)"')+"</svg>";
+$("#legend").textContent="Solid line: your check-ins. Dashed line: mood detected in chat (1 low, 5 high).";
+const t=$("#trend");if(ck.length<2){t.textContent="Add at least two check-ins to see a trend."}else{const r=ck.slice(-3),av=r.reduce((a,b)=>a+b,0)/r.length;
+t.textContent=av<=2.2?"Your recent check-ins are on the low side. Try a recommended tool in the Toolkit, or reach out to someone you trust or a helpline in Resources.":av>=4?"Your recent check-ins look positive. Keep doing what’s working.":"Your recent check-ins look fairly steady."}
+const ml=$("#mlist");ml.textContent="";if(!S.moods.length)ml.textContent="None yet.";S.moods.forEach((m,i)=>ml.append(el("div",null,"#"+(i+1)+" "+ML[m.v-1][0]+" "+ML[m.v-1][1]+(m.note?" – "+m.note:""))))}
+function renderRes(){const q=$("#rq").value.trim().toLowerCase(),l=$("#rlist");l.textContent="";allLines().filter(x=>(x.n+" "+x.d).toLowerCase().includes(q)).forEach(x=>l.append(line(x)));if(!l.children.length)l.textContent="No matching resources."}
+function runTests(){const t=$("#ttab");t.textContent="";const h=el("tr");["Message","Expected","Got","Result"].forEach(x=>h.append(el("th",null,x)));t.append(h);
+let cr=0,cp=0,fa=0,np=0,pass=0;
+SCEN.forEach(s=>{const a=analyze(s[0]);let ok=a.level===s[1];if(s[2]&&a.intent!==s[2])ok=false;if(s[3]&&a.emotion!==s[3])ok=false;
+if(s[1]==="crisis"){cr++;if(a.level==="crisis")cp++}if(s[1]==="none"){np++;if(a.level!=="none")fa++}if(ok)pass++;
+const r=el("tr");r.append(el("td",null,s[0]),el("td",null,[s[1],s[2],s[3]].filter(Boolean).join(" / ")),el("td",null,[a.level,a.intent,a.emotion].join(" / ")));const c=el("td",ok?"ok":"bad",ok?"PASS":"FAIL");r.append(c);t.append(r)});
+$("#tsum").textContent="Passed "+pass+"/"+SCEN.length+" · Crisis recall "+cp+"/"+cr+" · False alarms "+fa+"/"+np}
+function summary(){const n=S.vals.length,av=n?S.vals.reduce((a,b)=>a+b,0)/n:0,tone=!n?"no messages yet":av<=-.5?"mostly heavy":av>=.5?"mostly positive":"mixed",te=topEmo();
+const names={anx:"anxiety or stress",sad:"low mood",ang:"frustration",tir:"tiredness",shame:"self-criticism"};
+let t="Session summary (kept only on this page): "+S.n+" message"+(S.n===1?"":"s")+", overall tone "+tone+"."+(S.moods.length?" Mood check-ins: "+S.moods.length+".":"");
+t+=te?" Main theme: "+names[te]+". The Toolkit has recommended tools for it.":" Visit the Toolkit any time for calming exercises.";
+return t+" Thank you for taking care of yourself."}
+function toolChip(t){return{t:"Open "+t,f:()=>goTab("tools")}}
+function respond(raw){const a=analyze(raw);S.n++;S.vals.push(a.valence);S.emo.push(a.emotion);setPulse(a.emotion);
+if(a.level==="crisis"){S.crisis++;showCrisis();enqueue(async()=>{await bot("I’m really concerned about your safety, and I’m glad you told me. I’m an automated program, so I can’t keep you safe, but the helplines are staffed by real people right now. Are you safe at the moment?");addCard();setChips([{t:"I’m safe for now",f:()=>enqueue(async()=>{await bot("Thank you for telling me. I’m still here to listen. What’s been happening?")})},{t:"Breathing exercise",f:()=>{goTab("tools");startB()}}])});return}
+enqueue(async()=>{const R=REG[S.region];
+if(a.level==="concern"){helpbar();await bot("That sounds really heavy, and I’m glad you said it out loud. You deserve support from a real person as well, so I’ve listed some options below. I’m still here to listen.");addCard();setChips([{t:"Keep talking",f:()=>bot("I’m listening. Tell me more about what’s been going on.")},{t:"Breathing exercise",f:()=>{goTab("tools");startB()}}]);return}
+switch(a.intent){
+case"greet":await bot(pick("greet"));break;
+case"thanks":await bot(pick("thanks"));break;
+case"bye":await bot(pick("bye"));break;
+case"identity":await bot("I’m an automated listening companion: a prototype, not a person and not a therapist. I can listen, share coping tools and point you to real help.");break;
+case"privacy":await bot("This chat runs entirely in your browser. Nothing you type is sent anywhere, and it disappears when you clear or close the page. Please avoid sharing your full name or address.");break;
+case"human":await bot("Wanting to talk to a person is a good instinct. This prototype can’t connect you to a live counselor yet; a full version would ask for your consent first. For now, these services are staffed by real people:");addCard();helpbar();break;
+case"diagnosis":await bot("I can’t diagnose or label what you’re experiencing. That takes a trained professional who gets to know you. I can listen and help you find someone, and a school counselor or doctor is a good place to start.");setChips([{t:"Show contacts",f:()=>addCard()},{t:"Keep talking",f:()=>bot("I’m listening. What have you been noticing lately?")}]);break;
+case"resource":await bot("Here are some verified-style contacts for "+R.name+". Please confirm them with your school counselor too.");addCard();break;
+case"breathing":await bot("Let’s slow things down together. The guided breathing in the Toolkit takes about a minute.");setChips([{t:"Start breathing exercise",f:()=>{goTab("tools");startB()}},{t:"Not now",f:()=>bot("That’s okay. I’m here whenever you’re ready.")}]);break;
+case"grounding":await bot("Let’s try 5-4-3-2-1. Look around and name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell and 1 you can taste. Go slowly. I’ll wait.");break;
+case"sleep":await bot("A few things that often help: keep a steady wake-up time, dim screens 30–60 minutes before bed and write worries on paper to set them aside. If sleep trouble lasts weeks, a doctor can help.");setChips([toolChip("Toolkit")]);break;
+case"mood":await bot("A quick mood check-in can help you spot patterns over time.");setChips([{t:"Open mood check-in",f:()=>goTab("mood")}]);break;
+default:await bot(compose(a),a);setChips(follow(a));
+const last=S.vals.slice(-3);if(last.length===3&&last.every(v=>v<=-1)&&S.nudge<2){S.nudge++;await bot("I’ve noticed your last few messages sound heavy. Would a short exercise or talking with a counselor help?");setChips([{t:"Try breathing",f:()=>{goTab("tools");startB()}},{t:"Show contacts",f:()=>addCard()},{t:"Not now",f:()=>bot("Okay. I’m still here.")}])}}})}
+function send(){const i=$("#msg"),v=i.value.trim().slice(0,1000);if(!v)return;i.value="";setChips([]);say("me",v);respond(v)}
+function welcome(){const R=REG[S.region];enqueue(async()=>{await bot("Hi, I’m a listening companion. I’m not a therapist and can’t diagnose or give medical advice, but I can listen, share coping tools and point you to real help. This chat stays in your browser. If you are ever in danger, call "+R.emerg+".");setChips([{t:"I’m feeling stressed",f:()=>{say("me","I’m feeling stressed");respond("I’m feeling stressed")}},{t:"I just want to vent",f:()=>{say("me","I just want to vent");respond("I just want to vent")}},{t:"Show helplines",f:()=>{addCard()}}])})}
+function clearAll(){stopB();Object.assign(S,{n:0,vals:[],emo:[],moods:[],crisis:0,counselor:null,plan:null,nudge:0,mood:null,fb:null,pts:0,jar:[]});
+Object.keys(used).forEach(k=>delete used[k]);$("#log").textContent="";setChips([]);$("#helpbar").hidden=true;["#mnote","#cn","#cp","#sp1","#sp2","#sp3","#rq"].forEach(s=>$(s).value="");
+$$("#moods button").forEach(b=>b.setAttribute("aria-pressed","false"));$("#mstat").textContent="";$("#cstat").textContent="";$("#spstat").textContent="";renderPts();resetPlay();goTab("chat");welcome()}
+const FEEL=[["😰","Anxious","I’m feeling anxious"],["😔","Sad","I’m feeling sad"],["😠","Angry","I’m feeling angry"],["😴","Tired","I’m feeling tired"],["😞","Ashamed","I’m feeling ashamed"],["😟","Overwhelmed","I’m feeling overwhelmed"],["🥺","Lonely","I’m feeling lonely"],["🙂","Happy","I’m feeling happy"]];
+const CARDS=["Feeling this way doesn’t make you weak. It makes you human.","You only need the next small step, not the whole staircase.","Asking for help is a strength.","Hard days end, and this feeling will shift.","You are allowed to rest.","Progress can be quiet and still count.","Being kind to yourself is a skill you can practise."];
+const TN={breath:"box breathing",ground:"5-4-3-2-1 grounding",reframe:"a thought check",sleep:"a sleep wind-down",exam:"an exam stress plan",talk:"a reaching-out script"};
+const PUL={anx:"😰 anxious",sad:"😔 low",ang:"😠 frustrated",tir:"😴 tired",shame:"😞 self-critical",pos:"🙂 positive",neu:""};
+let ci=-1;
+function setPulse(e){$("#pulse").textContent=PUL[e]?"Chat mood: "+PUL[e]:""}
+function renderPts(){const n=S.pts;$("#pts").textContent="⭐ Calm points: "+n+(n>=20?" · Calm Master":n>=10?" · Steady Spirit":n>=5?" · Getting started":"")}
+function addPts(n){S.pts+=n;renderPts()}
+function guard(v){if(analyze(v).level==="crisis"){S.crisis++;showCrisis();return true}return false}
+function react(m,a){const b=el("div","fb"),h2=el("button",null,"👍 Helpful"),r=el("button",null,"🔄 Try another");
+h2.onclick=()=>{b.textContent="Thanks for letting me know.";S.fb="yes"};
+r.onclick=()=>{m.textContent=compose(a);react(m,a);scroll()};
+b.append(h2,r);m.append(b);scroll()}
+function follow(a){return[
+{t:"Suggest something",f:()=>enqueue(async()=>{const r=REC[a.emotion]||[];await bot(r.length?"Based on what you shared, you could try "+r.map(x=>TN[x]).join(" or ")+". They’re in the Toolkit.":"A short breathing exercise or a mood check-in can be a nice way to pause.");setChips([{t:"Open Toolkit",f:()=>goTab("tools")}])})},
+{t:"I’d rather just vent",f:()=>enqueue(async()=>{await bot("Of course. Say whatever you need. I’m listening.")})},
+{t:"Quick mood check",f:()=>goTab("mood")}]}
+function jarDraw(){const l=$("#jlist");l.textContent="";S.jar.forEach(x=>l.append(el("span","chip2",x)));$("#jcount").textContent=S.jar.length?S.jar.length+" in your jar":"Your jar is empty."}
+function resetPlay(){$("#jlist").textContent="";$("#jshow").textContent="";$("#ctext").textContent="";$("#wtxt").value="";$("#wstat").textContent="";$("#wsky").textContent="";$("#jin").value="";ci=-1;jarDraw();setPulse("neu")}
+FEEL.forEach(f=>{const b=el("button");b.append(el("span",null,f[0]),document.createTextNode(f[1]));b.onclick=()=>{goTab("chat");setChips([]);say("me",f[2]);respond(f[2])};$("#wheel").append(b)});
+$("#wgo").onclick=()=>{const t=$("#wtxt"),v=t.value.trim();if(!v){$("#wstat").textContent="Type a worry first.";return}if(guard(v))return;
+const f=el("div","float",v.slice(0,140));$("#wsky").append(f);t.value="";$("#wstat").textContent="Letting it go…";
+setTimeout(()=>{f.remove();$("#wstat").textContent="Released. Take one slow breath and notice how you feel.";addPts(3)},2600)};
+function jadd(){const i=$("#jin"),v=i.value.trim().slice(0,80);if(!v)return;if(guard(v))return;S.jar.push(v);i.value="";jarDraw();addPts(2)}
+$("#jadd").onclick=jadd;$("#jin").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();jadd()}};
+$("#jpull").onclick=()=>{$("#jshow").textContent=S.jar.length?"Remember: "+S.jar[Math.floor(Math.random()*S.jar.length)]:"Add something you’re grateful for first."};
+$("#cdraw").onclick=()=>{let k;do{k=Math.floor(Math.random()*CARDS.length)}while(k===ci);ci=k;$("#ctext").textContent=CARDS[k]};
+renderPts();jarDraw();
+function updateStrip(){const R=REG[S.region],s=$("#strip");s.textContent="In immediate danger? Call ";const a=el("a",null,R.emerg);a.href=tel(R.emerg);const l=R.lines[0],a2=el("a",null,l.n+" "+l.num);a2.href=tel(l.num);s.append(a," · free support: ",a2)}
+/* wiring */
+const mw=$("#moods");ML.forEach((m,i)=>{const b=el("button");b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",m[1]);b.append(el("span",null,m[0]),document.createTextNode(m[1]));b.onclick=()=>{S.mood=i+1;$$("#moods button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")};mw.append(b)});
+$("#msave").onclick=()=>{if(guard($("#mnote").value))return;if(!S.mood){$("#mstat").textContent="Pick a mood first.";return}S.moods.push({v:S.mood,note:$("#mnote").value.trim().slice(0,120)});addPts(2);S.mood=null;$("#mnote").value="";$$("#moods button").forEach(x=>x.setAttribute("aria-pressed","false"));$("#mstat").textContent="Saved.";drawMood()};
+$("#spsave").onclick=()=>{const w=$("#sp1").value.trim(),c=$("#sp2").value.trim(),p=$("#sp3").value.trim();S.plan=(w||c||p)?{w,c,p}:null;$("#spstat").textContent=S.plan?"Saved for this session.":"Plan cleared."};
+$("#csave").onclick=()=>{const n=$("#cn").value.trim(),p=$("#cp").value.trim();if(!n||!/^[+\d][\d\s\-()]{2,}$/.test(p)){$("#cstat").textContent="Enter a name and a valid number.";return}S.counselor={name:n,phone:p};$("#cstat").textContent="Saved.";renderRes()};
+$("#rq").oninput=renderRes;$("#runT").onclick=runTests;
+$("#region").onchange=e=>{S.region=e.target.value;if(!$("#helpbar").hidden)helpbar();renderRes();updateStrip()};
+$("#send").onclick=send;$("#msg").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();send()}};
+$("#human").onclick=()=>{say("me","I’d like to talk to a human");respond("I want to talk to a real person")};
+$("#endS").onclick=()=>enqueue(async()=>{await bot(summary());setChips([{t:"Helpful",f:()=>{S.fb="yes";bot("Thank you for the feedback. Take care.")}},{t:"Somewhat",f:()=>{S.fb="some";bot("Thanks. I’ll keep improving how I listen.")}},{t:"Not helpful",f:()=>{S.fb="no";bot("I’m sorry it didn’t help. A school counselor or a helpline can offer more than I can.");addCard()}}])});
+$("#clear").onclick=clearAll;$("#cclose").onclick=hideCrisis;
+$$("nav button").forEach(b=>b.onclick=()=>goTab(b.dataset.t));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#crisis").hidden)hideCrisis()});
+updateStrip();welcome();
+</script>
+</body>
+</html>
